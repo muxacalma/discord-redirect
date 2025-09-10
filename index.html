@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Discord OAuth Redirect</title>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+  const state = params.get("state");
+
+  if (code) {
+    window.location.href = `myapp://auth?code=${code}&state=${state}`;
+  } else {
+    document.body.innerHTML = "No se recibió código";
+  }
+</script>
+</head>
+<body>
+Redirecting...
+</body>
+</html>
